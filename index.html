@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Judy 🎂💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+    }
+    .card {
+      background: rgba(255, 182, 193, 0.9);
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 650px;
+      margin: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    h1 { font-size: 2.5rem; margin-bottom: 10px; }
+    p { font-size: 1.2rem; line-height: 1.6; }
+    #countdown { font-size: 1.5rem; margin: 20px 0; font-weight: bold; }
+    button {
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: background 0.3s;
+    }
+    button:hover { background: #e63956; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎂 Happy Birthday Judy 💖</h1>
+    <p id="countdown"></p>
+    <p>
+      helloo my lovee, happyyy birthdayy!! too bad that youre still a kiddo but its fine, youre my kiddo.<br>
+      hope your days will be filled with endless happiness and fun and i wish that i was there to celebrate it with you ☹️☹️.<br>
+      may God grant you all your wishes and hope you'll achieve everything that you want to cause you deserve it.<br>
+      you deserve all the happiness in the world and i'm willing to give you that.<br>
+      again, happpyy birthdayy my lovee 💗💗
+    </p>
+    <button onclick="startConfetti()">Celebrate 🎊</button>
+    <button onclick="playMusic()">Play Music 🎶</button>
+  </div>
+
+  <!-- Background music (MP3 file in the same folder) -->
+  <audio id="bg-music" loop>
+    <source src="alexandra.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <script>
+    // Countdown to 29 August 2025
+    const countDownDate = new Date("Aug 29, 2025 00:00:00").getTime();
+    const countdownEl = document.getElementById("countdown");
+    const timer = setInterval(() => {
+      const now = Date.now();
+      const distance = countDownDate - now;
+      if (distance <= 0) {
+        clearInterval(timer);
+        countdownEl.innerHTML = "🎉 It's Judy’s Birthday Today! 🎉";
+      } else {
+        const days = Math.floor(distance / (1000*60*60*24));
+        const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+        const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+        const seconds = Math.floor((distance % (1000*60)) / 1000);
+        countdownEl.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s left 💕`;
+      }
+    }, 1000);
+
+    // Confetti effect
+    const canvas = document.getElementById("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function startConfetti() {
+      const duration = 3000;
+      const end = Date.now() + duration;
+      (function frame() {
+        confetti({
+          particleCount: 5,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 }
+        });
+        confetti({
+          particleCount: 5,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 }
+        });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+    }
+
+    // Music control
+    function playMusic() {
+      document.getElementById("bg-music").play();
+    }
+  </script>
+
+  <!-- Canvas Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</body>
+</html>
